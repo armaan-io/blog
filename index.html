@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<section class="intro" aria-labelledby="intro-heading">
+  <p class="eyebrow">Personal writing</p>
+  <h1 id="intro-heading">Writing about whatever holds my attention.</h1>
+</section>
+
+<section class="post-list" aria-labelledby="latest-posts-heading">
+  <div class="section-heading">
+    <h2 id="latest-posts-heading">Latest posts</h2>
+    {% if site.posts.size > 0 %}
+      <a href="{{ '/archive/' | relative_url }}">View archive</a>
+    {% endif %}
+  </div>
+
+  {% if site.posts.size > 0 %}
+    {% for post in site.posts %}
+      {% include post-summary.html post=post %}
+    {% endfor %}
+  {% else %}
+    <p class="empty-state">The first post is on its way.</p>
+  {% endif %}
+</section>

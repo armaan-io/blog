@@ -1,0 +1,18 @@
+title: Armaan
+description: Writing about whatever holds my attention.
+url: "https://armaan-io.github.io"
+baseurl: "/blog"
+lang: en
+timezone: UTC
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+theme: null
+plugins:
+  - jekyll-feed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - _drafts

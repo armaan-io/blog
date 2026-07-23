@@ -1,0 +1,252 @@
+:root {
+  --page: hsl(0 0% 95%);
+  --ink: hsl(0 0% 1%);
+  --muted: hsl(0 0% 34%);
+  --line: hsl(0 0% 78%);
+  --accent: hsl(138 66% 40%);
+  --serif: "Newsreader", Georgia, serif;
+  --display: "Italiana", Georgia, serif;
+  --sans: system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: hsl(0 0% 7%);
+    --ink: hsl(0 0% 95%);
+    --muted: hsl(0 0% 67%);
+    --line: hsl(0 0% 24%);
+    --accent: hsl(138 66% 60%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+  line-height: 1.55;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.16em;
+}
+a:hover {
+  color: var(--accent);
+}
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.site-shell {
+  margin: 0 auto;
+  max-width: 48rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.skip-link {
+  background: var(--ink);
+  color: var(--page);
+  left: 1rem;
+  padding: 0.5rem 0.75rem;
+  position: absolute;
+  top: -4rem;
+  z-index: 1;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+.header-content,
+.footer-content {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.header-content {
+  min-height: 5rem;
+}
+.site-title {
+  font-family: var(--display);
+  font-size: 2.2rem;
+  text-decoration: none;
+}
+.site-nav,
+.footer-nav {
+  display: flex;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  min-height: calc(100vh - 10rem);
+}
+.intro {
+  border-bottom: 1px solid var(--line);
+  padding: clamp(4rem, 14vw, 8rem) 0 clamp(3rem, 8vw, 5rem);
+}
+.intro h1,
+.archive h1,
+.not-found h1,
+.post h1 {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  margin: 0;
+}
+.intro h1 {
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 11vw, 6.7rem);
+  max-width: 10ch;
+}
+.eyebrow {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+.post-list {
+  padding: 2.5rem 0 4rem;
+}
+.section-heading {
+  align-items: baseline;
+  display: flex;
+  font-family: var(--sans);
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.section-heading h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+.section-heading a {
+  font-size: 0.85rem;
+}
+.post-summary {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0;
+}
+.post-summary:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.post-summary .eyebrow {
+  margin-bottom: 0.6rem;
+}
+.post-summary h2 {
+  font-size: clamp(1.6rem, 1.2rem + 1vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0;
+}
+.post-summary h2 a {
+  text-decoration: none;
+}
+.post-summary p:last-child {
+  color: var(--muted);
+  margin: 0.8rem 0 0;
+}
+.empty-state {
+  color: var(--muted);
+  font-style: italic;
+  margin: 2rem 0;
+}
+
+.archive,
+.not-found,
+.post {
+  padding: clamp(4rem, 12vw, 7rem) 0;
+}
+.archive h1,
+.not-found h1 {
+  font-family: var(--display);
+  font-size: clamp(3rem, 9vw, 5rem);
+}
+.archive .post-list {
+  padding-bottom: 0;
+}
+.not-found p:last-child {
+  max-width: 34rem;
+}
+
+.post {
+  max-width: 42rem;
+}
+.post-header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.post h1 {
+  font-family: var(--display);
+  font-size: clamp(3rem, 9vw, 5.5rem);
+}
+.post-content > * {
+  max-width: 39rem;
+}
+.post-content h2,
+.post-content h3 {
+  line-height: 1.15;
+  margin-top: 2.5rem;
+}
+.post-content img {
+  height: auto;
+  max-width: 100%;
+}
+.post-content blockquote {
+  border-left: 3px solid var(--accent);
+  margin-left: 0;
+  padding-left: 1.25rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  padding: 1.5rem 0;
+}
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 32rem) {
+  .header-content,
+  .footer-content {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 1.25rem;
+    padding-top: 1.25rem;
+  }
+  .header-content {
+    min-height: 0;
+  }
+}
