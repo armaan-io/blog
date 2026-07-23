@@ -1,4 +1,4 @@
-# Armaan's Blog
+# Armaan's Personal Blog
 
 A Jekyll-powered personal blog deployed to GitHub Pages.
 

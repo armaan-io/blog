@@ -1,5 +1,5 @@
 <article class="post-summary">
-  <p class="eyebrow">{{ include.post.date | date: '%B %-d, %Y' }}{% assign words = include.post.content | strip_html | number_of_words %}{% assign minutes = words | divided_by: 200.0 | ceil %} &middot; {{ minutes | at_least: 1 }} min read</p>
+  <p class="eyebrow">{{ include.post.date | date: '%B %-d, %Y' }} &middot; {% include read-time.html content=include.post.content %}</p>
   <h2><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h2>
   {% if include.post.excerpt %}
     <p>{{ include.post.excerpt | strip_html | normalize_whitespace }}</p>
