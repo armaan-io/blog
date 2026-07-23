@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+
 <section class="intro" aria-labelledby="intro-heading">
   <p class="eyebrow">Personal writing</p>
   <h1 id="intro-heading">Writing about whatever holds my attention.</h1>
@@ -15,7 +16,7 @@ layout: default
   </div>
 
   {% if site.posts.size > 0 %}
-    {% for post in site.posts %}
+    {% for post in site.posts limit: 5 %}
       {% include post-summary.html post=post %}
     {% endfor %}
   {% else %}
